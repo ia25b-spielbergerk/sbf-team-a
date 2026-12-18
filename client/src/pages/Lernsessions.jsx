@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from '../navigation.jsx';
 
 // NEU: Seite «Lernsessions» zum Anschauen aller Lernsessions (Story #02)
 // Der Server liefert die Sessions schon nach Datum und Uhrzeit sortiert.
@@ -9,8 +10,7 @@ function datumAnzeigen(datum) {
     return `${tag}.${monat}.${jahr}`;
 }
 
-// onAuswaehlen: wird mit der id aufgerufen, wenn man eine Session anklickt
-export default function Lernsessions({ onAuswaehlen }) {
+export default function Lernsessions() {
     const [sessions, setSessions] = useState([]);
     const [fehler, setFehler] = useState('');
     const [laedt, setLaedt] = useState(true);
@@ -43,12 +43,12 @@ export default function Lernsessions({ onAuswaehlen }) {
             <ul className="session-liste">
                 {sessions.map((s) => (
                     <li key={s.id}>
-                        {/* Ein Klick öffnet die Detailansicht */}
-                        <button className="session" onClick={() => onAuswaehlen(s.id)}>
+                        {/* Ein Klick öffnet die Detailseite, z. B. /lernsessions/2 */}
+                        <Link zu={`/lernsessions/${s.id}`} className="session">
                             <strong>{s.titel}</strong> <span className="muted">({s.fach})</span>
                             <br />
                             {datumAnzeigen(s.datum)}, {s.uhrzeit} Uhr · {s.ort}
-                        </button>
+                        </Link>
                     </li>
                 ))}
             </ul>
