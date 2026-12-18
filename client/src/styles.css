@@ -33,9 +33,8 @@ button {
 
 .session {
   display: block;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
@@ -52,6 +51,16 @@ button {
   display: flex;
   gap: 8px;
   margin-bottom: 16px;
+}
+
+/* Links in der Navigation sehen aus wie Buttons */
+.navigation a {
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #fff;
 }
 
 .navigation .aktiv {
