@@ -24,3 +24,17 @@ button {
   font: inherit;
   padding: 4px 8px;
 }
+
+/* NEU: Liste der Lernsessions (Story #02) */
+.session-liste {
+  list-style: none;
+  padding: 0;
+}
+
+.session {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import SessionListe from './pages/SessionListe.jsx'; // NEU: Story #02
 
 // NEU: leeres Formular für Lernsessions (Story DD)
 const leeresFormular = { titel: '', fach: '', datum: '', uhrzeit: '', ort: '' };
@@ -7,6 +8,24 @@ export default function App() {
     const [formular, setFormular] = useState(leeresFormular);
     const [fehler, setFehler] = useState('');
     const [bestaetigung, setBestaetigung] = useState('');
+    const [sessions, setSessions] = useState([]); // NEU: Story #02
+    const [ladeFehler, setLadeFehler] = useState('');
+
+    // NEU: alle Lernsessions vom Server holen (Story #02)
+    async function sessionsLaden() {
+        const res = await fetch('/api/sessions');
+        if (!res.ok) {
+            setLadeFehler('Die Lernsessions konnten nicht geladen werden.');
+            return;
+        }
+        setLadeFehler('');
+        setSessions(await res.json());
+    }
+
+    // Beim ersten Anzeigen der Seite einmal laden
+    useEffect(() => {
+        sessionsLaden();
+    }, []);
 
     function aendern(event) {
         setFormular({ ...formular, [event.target.name]: event.target.value });
@@ -31,6 +50,7 @@ export default function App() {
 
         setBestaetigung(`Lernsession «${daten.titel}» wurde erstellt.`);
         setFormular(leeresFormular);
+        sessionsLaden(); // NEU: neue Session erscheint sofort in der Liste
     }
 
     return (
@@ -77,6 +97,12 @@ export default function App() {
 
                 {fehler && <p className="error">{fehler}</p>}
                 {bestaetigung && <p className="bestaetigung">{bestaetigung}</p>}
+            </section>
+
+            {/* NEU: Story #02 «Lernsession anzeigen» */}
+            <section id="lernsessions">
+                <h2>Lernsessions</h2>
+                {ladeFehler ? <p className="error">{ladeFehler}</p> : <SessionListe sessions={sessions} />}
             </section>
         </main>
     );
