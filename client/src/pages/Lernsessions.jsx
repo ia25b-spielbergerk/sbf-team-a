@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../navigation.jsx';
+import { datumAnzeigen } from '../seiten.js';
 
 // NEU: Seite «Lernsessions» zum Anschauen aller Lernsessions (Story #02)
 // Der Server liefert die Sessions schon nach Datum und Uhrzeit sortiert.
-
-// Wandelt '2027-01-12' in '12.01.2027' um (Schweizer Schreibweise)
-function datumAnzeigen(datum) {
-    const [jahr, monat, tag] = datum.split('-');
-    return `${tag}.${monat}.${jahr}`;
-}
 
 export default function Lernsessions() {
     const [sessions, setSessions] = useState([]);
