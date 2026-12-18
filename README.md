@@ -4,9 +4,9 @@ M426 Software mit agilen Methoden entwickeln, BZZ.
 
 | | |
 |---|---|
-| Miro-Board | [Link eintragen] |
+| Miro-Board | (https://miro.com/app/board/uXjVEG9F6Cw=/) |
 | Demo-URL (ab Sprint 2) | [Link eintragen] |
-| Team | [Name (Initialen), …] |
+| Team | Team A |
 
 ## Starten
 
