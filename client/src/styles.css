@@ -38,3 +38,15 @@ button {
   padding: 8px 12px;
   margin-bottom: 8px;
 }
+
+/* NEU: Navigation zwischen den Seiten (Story #02) */
+.navigation {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.navigation .aktiv {
+  font-weight: bold;
+  background: #dbeafe;
+}
