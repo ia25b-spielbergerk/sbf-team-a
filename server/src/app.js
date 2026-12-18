@@ -3,6 +3,7 @@ import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { subjectsRouter } from './routes/subjects.js';
+import { profilesRouter } from './routes/profiles.js';
 
 export function createApp(db) {
   const app = express();
@@ -10,6 +11,7 @@ export function createApp(db) {
 
   // API: neue Routen hier anhängen
   app.use('/api/subjects', subjectsRouter(db));
+  app.use('/api/profiles', profilesRouter(db));
 
   // Produktion (z. B. Render): Express liefert auch das gebaute React-Frontend aus.
   const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));

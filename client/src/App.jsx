@@ -1,14 +1,24 @@
+import { useState } from 'react';
 import Subjects from './pages/Subjects.jsx';
+import Profile from './pages/Profile.jsx';
 
-// Startseite. Neue Seiten als eigene Komponenten in src/pages anlegen.
+// Startseite mit einfacher Navigation zwischen den Seiten.
 export default function App() {
+  const [page, setPage] = useState('subjects');
+
   return (
     <main className="container">
       <header>
         <h1>Study Buddy Finder</h1>
         <p className="muted">Team: [Teamname eintragen]</p>
+        <nav>
+          <button onClick={() => setPage('subjects')}>Fächer</button>{' '}
+          <button onClick={() => setPage('profile')}>Profil anlegen</button>
+        </nav>
       </header>
-      <Subjects />
+
+      {page === 'subjects' && <Subjects />}
+      {page === 'profile' && <Profile />}
     </main>
   );
 }

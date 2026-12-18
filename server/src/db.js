@@ -12,12 +12,30 @@ const SCHEMA = `
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
   );
+
+  CREATE TABLE IF NOT EXISTS profiles (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    name           TEXT NOT NULL,
+    profession     TEXT NOT NULL,
+    subjects       TEXT NOT NULL,
+    learning_goals TEXT NOT NULL
+  );
 `;
+
 
 // Beispieldaten, damit die App beim ersten Start nicht leer ist.
 // Daten, die das ganze Team braucht (z. B. für die Demo im Review), gehören hierher
 // und nicht in die Datei app.db. So kommen sie über Git auf alle Laptops und auf Render.
 const SEED_SUBJECTS = ['Mathematik', 'Englisch', 'Allgemeinbildung', 'Programmieren'];
+
+const SEED_PROFILES = [
+  {
+    name: 'Mia Beispiel',
+    profession: 'Informatik Applikationsentwicklung',
+    subjects: 'Mathematik',
+    learning_goals: 'Prüfung in Vektorgeometrie bestehen',
+  },
+];
 
 // Öffnet die Datenbank und macht sie bereit. Wird beim Start des Servers aufgerufen
 // (src/index.js) und in den Tests (dort mit ':memory:').
@@ -44,6 +62,7 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 
   // Beispieldaten einfüllen, aber nur in leere Tabellen (siehe seed).
   seed(db);
+  seedProfiles(db);
   return db;
 }
 
@@ -54,4 +73,14 @@ function seed(db) {
   if (count > 0) return;
   const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
   for (const name of SEED_SUBJECTS) insert.run(name);
+}
+
+// Füllt Beispielprofile ein, falls die Tabelle profiles noch leer ist.
+function seedProfiles(db) {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM profiles').get();
+  if (count > 0) return;
+  const insert = db.prepare(
+    'INSERT INTO profiles (name, profession, subjects, learning_goals) VALUES (?, ?, ?, ?)'
+  );
+  for (const p of SEED_PROFILES) insert.run(p.name, p.profession, p.subjects, p.learning_goals);
 }
