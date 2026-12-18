@@ -37,9 +37,11 @@ test('GET /api/sessions liefert die Sessions nach Datum sortiert', async () => {
     const termine = sessions.map((s) => `${s.datum} ${s.uhrzeit}`);
     const sortiert = [...termine].sort();
     assert.deepEqual(termine, sortiert);
-    // Jede Session hat alle Felder, die die Liste anzeigt
+    // Jede Session hat alle Felder, die die Liste anzeigt,
+    // und eine id als Zahl für den Link zur Detailseite (/lernsessions/<id>)
     for (const s of sessions) {
         assert.ok(s.titel && s.fach && s.datum && s.uhrzeit && s.ort);
+        assert.equal(typeof s.id, 'number');
     }
 });
 

@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from './navigation.jsx';
+import { seiteErkennen } from './seiten.js';
 import LernsessionErstellen from './pages/LernsessionErstellen.jsx';
 import Lernsessions from './pages/Lernsessions.jsx'; // NEU: Story #02
 import LernsessionDetail from './pages/LernsessionDetail.jsx'; // NEU: Platzhalter
 
-// NEU: Welche Seite angezeigt wird, hängt von der Adresse (URL) ab:
-//   /                  → Lernsession erstellen
-//   /lernsessions      → Liste aller Lernsessions
-//   /lernsessions/2    → Detailansicht der Lernsession mit id 2
+// NEU: Welche Seite angezeigt wird, hängt von der Adresse (URL) ab.
+// Welche Adresse zu welcher Seite gehört, steht in seiten.js.
 function seiteFuer(pfad) {
-    if (pfad === '/') return <LernsessionErstellen />;
-    if (pfad === '/lernsessions') return <Lernsessions />;
-
-    // Zahl am Ende der Adresse herauslesen, z. B. "2" aus /lernsessions/2
-    const detail = pfad.match(/^\/lernsessions\/(\d+)$/);
-    if (detail) return <LernsessionDetail id={Number(detail[1])} />;
-
+    const { seite, id } = seiteErkennen(pfad);
+    if (seite === 'erstellen') return <LernsessionErstellen />;
+    if (seite === 'liste') return <Lernsessions />;
+    if (seite === 'detail') return <LernsessionDetail id={id} />;
     return <p className="error">Diese Seite gibt es nicht.</p>;
 }
 
