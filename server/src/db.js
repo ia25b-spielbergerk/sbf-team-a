@@ -7,10 +7,16 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 // Schema: Hier kommen neue Tabellen dazu. Pro Story nur die Tabellen, die sie braucht.
+// NEU: Tabelle für Lernsessions (Story DD) und Tabelle für Profile (Story #01)
 const SCHEMA = `
-  CREATE TABLE IF NOT EXISTS subjects (
-    id   INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE
+  CREATE TABLE IF NOT EXISTS sessions (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    titel    TEXT NOT NULL,
+    fach     TEXT NOT NULL,
+    datum    TEXT NOT NULL,   -- Format: YYYY-MM-DD
+    uhrzeit  TEXT NOT NULL,   -- Format: HH:MM
+    ort      TEXT NOT NULL,   -- Raum oder Link (z. B. Teams)
+    erstellt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 
   CREATE TABLE IF NOT EXISTS profiles (
@@ -22,12 +28,17 @@ const SCHEMA = `
   );
 `;
 
-
 // Beispieldaten, damit die App beim ersten Start nicht leer ist.
 // Daten, die das ganze Team braucht (z. B. für die Demo im Review), gehören hierher
 // und nicht in die Datei app.db. So kommen sie über Git auf alle Laptops und auf Render.
-const SEED_SUBJECTS = ['Mathematik', 'Englisch', 'Allgemeinbildung', 'Programmieren'];
+// NEU: Beispiel-Lernsessions
+const SEED_SESSIONS = [
+  { titel: 'Prüfungsvorbereitung Analysis', fach: 'Mathematik', datum: '2027-01-12', uhrzeit: '17:00', ort: 'Bibliothek BZZ, 2. OG' },
+  { titel: 'Vocabulary Unit 5', fach: 'Englisch', datum: '2027-01-14', uhrzeit: '18:30', ort: 'https://teams.microsoft.com/...' },
+  { titel: 'React Hooks üben', fach: 'Programmieren', datum: '2027-01-16', uhrzeit: '14:00', ort: 'Zimmer 204' },
+];
 
+// NEU: Beispiel-Profile (Story #01)
 const SEED_PROFILES = [
   {
     name: 'Mia Beispiel',
@@ -69,10 +80,12 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 // Füllt die Tabelle nur, wenn sie leer ist. Eigene Daten werden nie überschrieben.
 // Auf Render startet die DB nach jedem Deploy leer und bekommt so wieder die Beispieldaten.
 function seed(db) {
-  const { count } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM sessions').get(); // NEU
   if (count > 0) return;
-  const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
-  for (const name of SEED_SUBJECTS) insert.run(name);
+  const insert = db.prepare(
+    'INSERT INTO sessions (titel, fach, datum, uhrzeit, ort) VALUES (?, ?, ?, ?, ?)' // NEU
+  );
+  for (const s of SEED_SESSIONS) insert.run(s.titel, s.fach, s.datum, s.uhrzeit, s.ort);
 }
 
 // Füllt Beispielprofile ein, falls die Tabelle profiles noch leer ist.

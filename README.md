@@ -4,9 +4,9 @@ M426 Software mit agilen Methoden entwickeln, BZZ.
 
 | | |
 |---|---|
-| Miro-Board | [Link eintragen] |
+| Miro-Board | (https://miro.com/app/board/uXjVEG9F6Cw=/) |
 | Demo-URL (ab Sprint 2) | [Link eintragen] |
-| Team | [Name (Initialen), …] |
+| Team | Team A |
 
 ## Starten
 
@@ -35,7 +35,7 @@ client/              React (Vite)
   src/pages/         eine Datei pro Seite, z. B. Subjects.jsx
 server/              Express + SQLite
   src/app.js         Routen einhängen
-  src/routes/        eine Datei pro Bereich, z. B. subjects.js
+  src/routes/        eine Datei pro Bereich, z. B. sessions.js
   src/db.js          Tabellen (SCHEMA) und Beispieldaten (Seed)
   test/              ein Test pro Route
   scripts/           Hilfsskripte, z. B. reset-db.js (npm run db:reset)

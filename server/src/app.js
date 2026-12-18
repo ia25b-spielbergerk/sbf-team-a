@@ -2,16 +2,16 @@
 import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { subjectsRouter } from './routes/subjects.js';
-import { profilesRouter } from './routes/profiles.js';
+import { sessionsRouter } from './routes/sessions.js'; // NEU
+import { profilesRouter } from './routes/profiles.js'; // NEU: Story #01
 
 export function createApp(db) {
   const app = express();
   app.use(express.json());
 
   // API: neue Routen hier anhängen
-  app.use('/api/subjects', subjectsRouter(db));
-  app.use('/api/profiles', profilesRouter(db));
+  app.use('/api/sessions', sessionsRouter(db)); // NEU
+  app.use('/api/profiles', profilesRouter(db)); // NEU: Story #01
 
   // Produktion (z. B. Render): Express liefert auch das gebaute React-Frontend aus.
   const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));
