@@ -9,7 +9,8 @@ function datumAnzeigen(datum) {
     return `${tag}.${monat}.${jahr}`;
 }
 
-export default function Lernsessions() {
+// onAuswaehlen: wird mit der id aufgerufen, wenn man eine Session anklickt
+export default function Lernsessions({ onAuswaehlen }) {
     const [sessions, setSessions] = useState([]);
     const [fehler, setFehler] = useState('');
     const [laedt, setLaedt] = useState(true);
@@ -41,10 +42,13 @@ export default function Lernsessions() {
 
             <ul className="session-liste">
                 {sessions.map((s) => (
-                    <li key={s.id} className="session">
-                        <strong>{s.titel}</strong> <span className="muted">({s.fach})</span>
-                        <br />
-                        {datumAnzeigen(s.datum)}, {s.uhrzeit} Uhr · {s.ort}
+                    <li key={s.id}>
+                        {/* Ein Klick öffnet die Detailansicht */}
+                        <button className="session" onClick={() => onAuswaehlen(s.id)}>
+                            <strong>{s.titel}</strong> <span className="muted">({s.fach})</span>
+                            <br />
+                            {datumAnzeigen(s.datum)}, {s.uhrzeit} Uhr · {s.ort}
+                        </button>
                     </li>
                 ))}
             </ul>
