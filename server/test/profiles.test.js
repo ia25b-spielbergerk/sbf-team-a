@@ -50,3 +50,4 @@ test('POST /api/profiles ohne Eingaben gibt Fehler 400', async () => {
   });
   assert.equal(res.status, 400);
 });
+
