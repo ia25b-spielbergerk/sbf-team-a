@@ -31,6 +31,20 @@ test('GET /api/sessions liefert die Beispiel-Sessions', async () => {
     assert.ok(sessions.length >= 3);
 });
 
+// Story #02: Die Liste muss nach Datum und Uhrzeit sortiert sein (früheste zuerst)
+test('GET /api/sessions liefert die Sessions nach Datum sortiert', async () => {
+    const sessions = await (await fetch(url)).json();
+    const termine = sessions.map((s) => `${s.datum} ${s.uhrzeit}`);
+    const sortiert = [...termine].sort();
+    assert.deepEqual(termine, sortiert);
+    // Jede Session hat alle Felder, die die Liste anzeigt,
+    // und eine id als Zahl für den Link zur Detailseite (/lernsessions/<id>)
+    for (const s of sessions) {
+        assert.ok(s.titel && s.fach && s.datum && s.uhrzeit && s.ort);
+        assert.equal(typeof s.id, 'number');
+    }
+});
+
 test('POST /api/sessions erstellt eine neue Session', async () => {
     const res = await fetch(url, {
         method: 'POST',

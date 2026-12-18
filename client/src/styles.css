@@ -24,3 +24,46 @@ button {
   font: inherit;
   padding: 4px 8px;
 }
+
+/* NEU: Liste der Lernsessions (Story #02) */
+.session-liste {
+  list-style: none;
+  padding: 0;
+}
+
+.session {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.session:hover {
+  border-color: #93c5fd;
+}
+
+/* NEU: Navigation zwischen den Seiten (Story #02) */
+.navigation {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Links in der Navigation sehen aus wie Buttons */
+.navigation a {
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #fff;
+}
+
+.navigation .aktiv {
+  font-weight: bold;
+  background: #dbeafe;
+}

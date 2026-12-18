@@ -1,83 +1,46 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from './navigation.jsx';
+import { seiteErkennen } from './seiten.js';
+import LernsessionErstellen from './pages/LernsessionErstellen.jsx';
+import Lernsessions from './pages/Lernsessions.jsx'; // NEU: Story #02
+import LernsessionDetail from './pages/LernsessionDetail.jsx'; // NEU: Platzhalter
 
-// NEU: leeres Formular für Lernsessions (Story DD)
-const leeresFormular = { titel: '', fach: '', datum: '', uhrzeit: '', ort: '' };
+// NEU: Welche Seite angezeigt wird, hängt von der Adresse (URL) ab.
+// Welche Adresse zu welcher Seite gehört, steht in seiten.js.
+function seiteFuer(pfad) {
+    const { seite, id } = seiteErkennen(pfad);
+    if (seite === 'erstellen') return <LernsessionErstellen />;
+    if (seite === 'liste') return <Lernsessions />;
+    if (seite === 'detail') return <LernsessionDetail id={id} />;
+    return <p className="error">Diese Seite gibt es nicht.</p>;
+}
 
 export default function App() {
-    const [formular, setFormular] = useState(leeresFormular);
-    const [fehler, setFehler] = useState('');
-    const [bestaetigung, setBestaetigung] = useState('');
+    const [pfad, setPfad] = useState(window.location.pathname);
 
-    function aendern(event) {
-        setFormular({ ...formular, [event.target.name]: event.target.value });
-    }
-
-    async function sessionErstellen(event) {
-        event.preventDefault();
-        setFehler('');
-        setBestaetigung('');
-
-        const res = await fetch('/api/sessions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formular),
-        });
-        const daten = await res.json();
-
-        if (!res.ok) {
-            setFehler(daten.error);
-            return;
+    // Auf Adress-Wechsel hören (Links in der App und Zurück-Button des Browsers)
+    useEffect(() => {
+        function aktualisieren() {
+            setPfad(window.location.pathname);
         }
-
-        setBestaetigung(`Lernsession «${daten.titel}» wurde erstellt.`);
-        setFormular(leeresFormular);
-    }
+        window.addEventListener('popstate', aktualisieren);
+        return () => window.removeEventListener('popstate', aktualisieren);
+    }, []);
 
     return (
         <main id="app">
             <h1>Study Buddy Finder</h1>
 
-            <section id="lernsession-erstellen">
-                <h2>Neue Lernsession erstellen</h2>
+            <nav className="navigation">
+                <Link zu="/" className={pfad === '/' ? 'aktiv' : ''}>
+                    Lernsession erstellen
+                </Link>
+                <Link zu="/lernsessions" className={pfad.startsWith('/lernsessions') ? 'aktiv' : ''}>
+                    Lernsessions anschauen
+                </Link>
+            </nav>
 
-                <form className="lernsession-formular" onSubmit={sessionErstellen}>
-                    <label>
-                        Titel{' '}
-                        <input name="titel" value={formular.titel} onChange={aendern} maxLength={100} required />
-                    </label>
-
-                    <label>
-                        Fach{' '}
-                        <input name="fach" value={formular.fach} onChange={aendern} required />
-                    </label>
-
-                    <label>
-                        Datum{' '}
-                        <input type="date" name="datum" value={formular.datum} onChange={aendern} required />
-                    </label>
-
-                    <label>
-                        Uhrzeit{' '}
-                        <input type="time" name="uhrzeit" value={formular.uhrzeit} onChange={aendern} required />
-                    </label>
-
-                    <label>
-                        Ort / Link{' '}
-                        <input
-                            name="ort"
-                            value={formular.ort}
-                            onChange={aendern}
-                            placeholder="z. B. Bibliothek oder Teams-Link"
-                            required
-                        />
-                    </label>
-
-                    <button type="submit">Session erstellen</button>
-                </form>
-
-                {fehler && <p className="error">{fehler}</p>}
-                {bestaetigung && <p className="bestaetigung">{bestaetigung}</p>}
-            </section>
+            {seiteFuer(pfad)}
         </main>
     );
 }
